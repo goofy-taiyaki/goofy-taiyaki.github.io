@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="チョコットランド素材ビューアーの提供終了のお知らせです。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="チョコットランド素材ビューアーの公開終了のお知らせです。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://platform.x.com https://platform.twitter.com; frame-src https://platform.x.com https://platform.twitter.com https://syndication.x.com https://syndication.twitter.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="data:,">
-  <title>提供終了のお知らせ｜チョコットランド素材ビューアー</title>
+  <title>公開終了のお知らせ｜チョコットランド素材ビューアー</title>
   <style>
     :root {
       color-scheme: light;
@@ -19,7 +19,7 @@
       display: grid;
       min-block-size: 100vh;
       margin: 0;
-      padding: 24px;
+      padding: clamp(12px, 4vw, 24px);
       box-sizing: border-box;
       place-items: center;
     }
@@ -27,7 +27,7 @@
     main {
       box-sizing: border-box;
       inline-size: min(100%, 43rem);
-      padding: clamp(24px, 6vw, 60px);
+      padding: clamp(16px, 6vw, 60px);
       border: 1px solid #cdb99f;
       border-block-start: 4px solid #243c87;
       border-radius: 14px;
@@ -36,8 +36,21 @@
 
     p { margin: 0; line-height: 1.7; }
     .site-name { color: #243c87; font-size: 0.9rem; font-weight: 700; }
-    .apology, .official-post { margin-block-start: 12px; }
-    .official-post a { color: #243c87; text-underline-offset: 0.16em; }
+    .apology, .official-post, .share { margin-block-start: 12px; }
+    .official-post blockquote { margin: 0; }
+    .official-link { color: #243c87; text-underline-offset: 0.16em; }
+
+    .share a {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #243c87;
+      color: #fff8eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .share a:hover { background: #1c306e; }
 
     h1 {
       margin: 16px 0;
@@ -50,10 +63,17 @@
 <body>
   <main aria-labelledby="notice-title">
     <p class="site-name">チョコットランド素材ビューアー（非公式）</p>
-    <h1 id="notice-title">提供を終了しました</h1>
-    <p>公式の意向に沿って公開を停止いたします。</p>
+    <h1 id="notice-title">公開を終了しました</h1>
+    <p>公式サイドの発表を受けて、素材ビューアーの公開を終了しました。</p>
     <p class="apology">当サイトの公開により、チョコットランド運営の皆さまにご迷惑をおかけしましたことを、深くお詫び申し上げます。</p>
-    <p class="official-post"><a href="https://x.com/chocotto_info/status/2130200433469849837" rel="noreferrer">公式の投稿を読む（X）</a></p>
+    <div class="official-post">
+      <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none" data-cards="hidden">
+        <a href="https://x.com/chocotto_info/status/2130200433469849837" hidden>チョコットランド公式の投稿</a>
+      </blockquote>
+      <p><a class="official-link" href="https://x.com/chocotto_info/status/2130200433469849837" rel="noreferrer">公式の投稿を読む（X）</a></p>
+    </div>
+    <p class="share"><a href="https://x.com/intent/post?url=https%3A%2F%2Fgoofy-taiyaki.github.io%2Fchocotto-local-viewer%2F" rel="noreferrer">Xで共有</a></p>
   </main>
+  <script async src="https://platform.x.com/widgets.js"></script>
 </body>
 </html>
